@@ -23,3 +23,46 @@ body {
 html {
   scroll-behavior: smooth;
 }
+
+/* MDX prose styles */
+.prose-custom p {
+  font-family: Georgia, serif;
+  font-size: 1rem;
+  line-height: 1.9;
+  color: #333;
+  margin-bottom: 1.25rem;
+}
+
+.prose-custom h1,
+.prose-custom h2,
+.prose-custom h3 {
+  font-family: Georgia, serif;
+  font-weight: 900;
+  color: #0a0a0f;
+  letter-spacing: -0.03em;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+}
+
+.prose-custom h2 { font-size: 1.5rem; }
+.prose-custom h3 { font-size: 1.2rem; }
+
+.prose-custom code {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.85em;
+  background: #f0ede8;
+  padding: 0.1em 0.3em;
+}
+
+.prose-custom pre {
+  background: #0a0a0f;
+  padding: 1.25rem;
+  overflow-x: auto;
+  margin-bottom: 1.5rem;
+}
+
+.prose-custom pre code {
+  background: none;
+  color: #e0e0e0;
+  font-size: 0.8rem;
+}

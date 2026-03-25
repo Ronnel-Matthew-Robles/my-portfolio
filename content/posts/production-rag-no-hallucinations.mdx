@@ -1,0 +1,38 @@
+---
+title: "Building Production RAG That Doesn't Hallucinate"
+date: "2025-03-10"
+tag: "LLMs"
+---
+
+# Building Production RAG That Doesn't Hallucinate
+
+Hybrid search, reranking strategies, and why your chunk size is probably wrong.
+
+## The Problem
+
+Most RAG tutorials show you how to get *something* working. They don't show you why it fails in production, or how to fix it when it does.
+
+After shipping multiple RAG systems, here's what I've learned.
+
+## Chunk Size Matters More Than You Think
+
+The default chunk sizes in most tutorials (512–1024 tokens) are not optimal for most use cases. The right chunk size depends on:
+
+- The granularity of your queries
+- The density of information in your documents
+- Whether you're using hybrid or dense-only search
+
+## Hybrid Search Is Non-Negotiable
+
+Pure dense vector search misses exact keyword matches. Pure BM25 misses semantic similarity. Combine them.
+
+```python
+from rank_bm25 import BM25Okapi
+# ... hybrid search implementation
+```
+
+## Reranking Changes Everything
+
+After retrieval, rerank with a cross-encoder model. The improvement in relevance is significant and the latency cost is acceptable for most use cases.
+
+That's the short version. Ship better RAG.
