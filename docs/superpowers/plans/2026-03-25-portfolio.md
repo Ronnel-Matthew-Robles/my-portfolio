@@ -1130,7 +1130,7 @@ npm test -- --testPathPattern=components
 'use client'
 
 import { useState } from 'react'
-import { validateContact, type ContactFields } from '@/lib/validateContact'
+import { validateContact, type ContactFields, type ContactErrors } from '@/lib/validateContact'
 
 const FORMSPREE_ID = 'YOUR_FORMSPREE_ID' // Replace with your Formspree form ID
 
