@@ -72,9 +72,11 @@ Single-page layout with smooth-scroll navigation. Sticky top nav. All sections s
 - **Background:** `#f8f5f0`
 - **Left:** `MR_` logo in monospace bold
 - **Center:** Links — Projects, Skills, About, Blog, Contact (monospace, small caps, uppercase)
-- **Right:** "Resume ↓" button (dark filled, monospace)
+- **Right:** "Resume ↓" button — dark filled, monospace; links to `/resume.pdf` (user replaces `public/resume.pdf` with their actual file), `download` attribute triggers download
 - **Border:** 1px bottom border `#eee`
 - **Behavior:** Sticky on scroll
+- **Active link highlight:** When a section enters the viewport (Intersection Observer), the corresponding nav link changes color to `#ff3d00`. Default link color is `#666`.
+- **Mobile nav (< 768px):** Center links hidden; hamburger icon (three horizontal lines, `#0a0a0f`) shown on right, replacing the Resume button. On open: full-screen overlay (`background: #0a0a0f`), links stacked vertically centered in white serif at `32px`, close (×) icon top-right in `#ff3d00`. Tapping a link or the close icon collapses the overlay.
 
 ### 2. Hero
 - **Accent stripe:** 4px gradient at top
@@ -87,32 +89,40 @@ Single-page layout with smooth-scroll navigation. Sticky top nav. All sections s
 ### 3. Projects
 - **Background:** Dark (`#0a0a0f`)
 - **Section label:** `01 / Selected Work`
-- **Layout:** 2×2 grid + one "ghost" card showing "+N more → View All"
+- **Layout:** 2-column grid with 4 cells — 3 real project cards + 1 ghost "view all" card (dashed border, centered text). No 5th card on the homepage.
 - **Project card contents:**
   - Category tag (e.g., `LLM Agent`) — orange monospace
   - Project name — bold serif
   - Description — monospace, muted
   - Tech pills — yellow monospace with faint border
-- **Total projects shown:** 3 real + 1 "view all" placeholder
+  - Optional: external link icon if `liveUrl` is set
+- **Ghost card:** dashed border `#333`, centered content: large `+N more` in dark gray + `VIEW ALL PROJECTS →` in monospace small caps
+- **Total projects shown:** 3 real + 1 ghost = 4 cells
 - **Full projects page:** Separate `/projects` route with all work listed
 
 ### 4. Skills
 - **Background:** Light (`#f8f5f0`)
 - **Section label:** `02 / Skills & Stack`
-- **Layout:** 3-column grid
+- **Layout:** 3-column grid (desktop); 1-column on tablet and mobile (columns stack)
 - **Columns:** AI & LLMs · Automation · Web
-- **Each skill row:** Name + gradient progress bar + level label (`Expert`, `Advanced`, `Mid`)
-- **Accent stripe:** 4px dark top border separating from hero
+- **Each skill row:** Name + gradient progress bar + level label
+- **Level → fill percentage mapping:**
+  - `Expert` = 90–95%
+  - `Advanced` = 75–85%
+  - `Mid` = 65–70%
+- **Accent stripe:** 4px dark top border separating from projects section
 
 ### 5. About
 - **Background:** Dark (`#0a0a0f`)
 - **Section label:** `03 / About Me`
-- **Layout:** 2-column — bio text left, highlight cards right
+- **Layout:** 2-column (desktop) — bio text left, highlight cards right; collapses to 1-column on tablet/mobile (bio above cards)
 - **Bio:** 3 short paragraphs in monospace, white on dark
-- **Highlight cards:** 3 cards with emoji icon, bold title (orange), short description
-  - "AI-First Mindset"
-  - "Automation Builder"
-  - "Ships Fast"
+- **Highlight cards:** 3 cards, stacked vertically, each with:
+  - Emoji icon: 🤖 / ⚙️ / 🚢
+  - Title in `#ff9900` (orange), bold monospace
+  - Short description in `#666` monospace
+  - Cards: `border: 1px solid #222`, no background
+  - Titles: "AI-First Mindset" / "Automation Builder" / "Ships Fast"
 
 ### 6. Blog / Writing
 - **Background:** Light (`#f8f5f0`)
@@ -124,17 +134,19 @@ Single-page layout with smooth-scroll navigation. Sticky top nav. All sections s
 ### 7. Contact
 - **Background:** Dark (`#0a0a0f`)
 - **Section label:** `05 / Contact`
-- **Layout:** 2-column — text/links left, form right
+- **Layout:** 2-column (desktop) — text/links left, form right; 1-column on tablet/mobile
 - **Headline:** `Let's build something.` — large serif, white, with red period
 - **Sub-copy:** Short paragraph about openness to roles/contracts
 - **Links:** GitHub, LinkedIn, Email — monospace with `→` prefix, orange arrow
-- **Form fields:** Name, Email, Message — dark background inputs
-- **Submit button:** Gradient (`#ff3d00` → `#ff9900`)
+- **Form fields:** Name, Email, Message — dark background inputs (`#161616`, border `#222`)
+- **Submit button:** Gradient (`#ff3d00` → `#ff9900`), full-width
+- **Form submission:** Uses [Formspree](https://formspree.io) — `action` attribute on `<form>` points to the user's Formspree endpoint. No API route needed, compatible with static export. On success: replace form with a thank-you message in white monospace. On error: show inline error message in `#ff3d00`.
+- **Validation:** Name and Email required; Email must match email pattern. Validated client-side before submit. Invalid fields get a `border-color: #ff3d00` highlight.
 
 ### 8. Footer
 - **Background:** `#050505`
-- **Left:** `MR_` logo in dark gray
-- **Right:** `© 2025 MATT ROBLES — BUILT WITH NEXT.JS` in dark gray monospace
+- **Left:** `MR_` logo in dark gray (`#333`)
+- **Right:** `© 2026 MATT ROBLES — BUILT WITH NEXT.JS` in dark gray monospace (`#333`)
 
 ---
 
@@ -172,13 +184,63 @@ data/
 |---|---|
 | `/` | Single-page portfolio (all sections) |
 | `/projects` | Full projects listing |
-| `/blog/[slug]` | Individual blog post (MDX or markdown) |
+| `/blog/[slug]` | Individual blog post (MDX) |
+
+### `/projects` page spec
+- **Background:** `#f8f5f0`
+- **Header:** `MR_` nav (same sticky component), accent stripe at top
+- **Page title:** `All Projects` in large serif (64px), section number `00 /`
+- **Layout:** 2-column card grid (same card style as homepage), all projects rendered, no ghost card
+- **Back link:** `← Back to home` in red monospace above the title
+
+### `/blog/[slug]` page spec
+- **Background:** `#f8f5f0`
+- **Header:** Same sticky nav component
+- **Layout:** Single centered column, max-width `680px`
+- **Back link:** `← Writing` in red monospace at top
+- **Post title:** Serif, `48px`, tight tracking
+- **Date + tag:** Monospace small caps, muted, below title
+- **Body:** Rendered MDX — prose styles applied (serif paragraphs, monospace code blocks with dark background `#0a0a0f`, red heading accents)
+- **Footer:** Same `Footer` component
 
 ---
 
 ## Data & Content
 
 All content is static — no CMS, no database. Data lives in `data/` as TypeScript files. Blog posts are MDX files in `content/posts/`.
+
+### TypeScript interfaces
+
+```ts
+// data/projects.ts
+export interface Project {
+  slug: string;          // URL-safe identifier
+  tag: string;           // e.g. "LLM Agent", "RAG System"
+  name: string;
+  description: string;
+  tech: string[];        // e.g. ["GPT-4o", "LangChain", "Python"]
+  repoUrl?: string;      // GitHub link
+  liveUrl?: string;      // Live demo link
+  featured: boolean;     // true = shown on homepage grid (max 3)
+}
+
+// data/skills.ts
+export interface Skill {
+  name: string;
+  category: 'AI & LLMs' | 'Automation' | 'Web';
+  level: 'Expert' | 'Advanced' | 'Mid';
+  fillPercent: number;   // 65–95, drives the progress bar width
+}
+
+// data/posts.ts
+export interface Post {
+  slug: string;          // matches MDX filename in content/posts/
+  title: string;
+  date: string;          // ISO format: "2025-03-15"
+  excerpt: string;
+  tag: string;           // e.g. "LLMs", "Agents", "Automation"
+}
+```
 
 **Placeholder content to be replaced:**
 - Project names, descriptions, links, and tech stacks
@@ -193,8 +255,18 @@ All content is static — no CMS, no database. Data lives in `data/` as TypeScri
 ## Responsive Behavior
 
 - **Desktop (≥1024px):** Full layout as designed
-- **Tablet (768–1023px):** 2-col grids collapse to 1-col; hero name scales to ~56px
-- **Mobile (<768px):** Single column; nav collapses to hamburger menu; hero name ~40px
+- **Tablet (768–1023px):**
+  - Hero name: ~56px
+  - Projects: 2-col grid stays (fits fine)
+  - Skills: 3-col collapses to 1-col (groups stack)
+  - About: 2-col collapses to 1-col (bio above highlight cards)
+  - Blog: list stays as-is
+  - Contact: 2-col collapses to 1-col (text above form)
+- **Mobile (<768px):**
+  - Hero name: ~40px
+  - Nav: hamburger menu (see Nav spec above)
+  - All multi-column layouts: single column
+  - Projects: 1-col (cards stack)
 
 ---
 
